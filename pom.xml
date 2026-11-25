@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.hierro</groupId>
-    <artifactId>hierro</artifactId>
+    <groupId>com.hierrofit</groupId>
+    <artifactId>hierrofit</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>HIERRO</name>
-    <description>HIERRO coaching website</description>
+    <name>HIERROFIT</name>
+    <description>HIERROFIT coaching website</description>
 
     <properties>
         <java.version>21</java.version>
@@ -36,6 +36,24 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <!-- DAY 2: Database access. Spring Data JPA turns Java classes (like Enquiry) into database
+             tables and writes the SQL for saving/finding them, so we don't write SQL by hand. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <!-- DAY 2: The PostgreSQL "driver": lets Java talk to the PostgreSQL database on your Mac.
+             "runtime" = only needed when the app runs, not when compiling. -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- DAY 2: Sending emails (thank-you to the customer, notification to you). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
         </dependency>
         <!-- Auto-restart while developing -->
         <dependency>

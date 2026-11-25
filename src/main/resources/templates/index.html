@@ -8,8 +8,8 @@
   <!-- MOBILE: theme-color tints the phone browser's address bar to match the site: ivory in light mode, black in dark mode. -->
   <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
-  <title>HIERRO | Personal Training, Online &amp; Hull</title>
-  <meta name="description" content="HIERRO coaching: personalised training plans, online coaching and 1:1 sessions in Hull with a certified personal trainer.">
+  <title>HIERROFIT | Personal Training, Online &amp; Hull</title>
+  <meta name="description" content="HIERROFIT coaching: personalised training plans, online coaching and 1:1 sessions in Hull with a certified personal trainer.">
 
   <!-- Pick light/dark before the page paints, so it doesn't flash -->
   <script>
@@ -58,7 +58,7 @@
   <!-- MOBILE: removed "flex-wrap" so the menu can never wrap onto 2-3 messy lines.
        Smaller padding on phones (px-5 py-3); the original spacing from 768px up (md:px-6 md:py-5). -->
   <nav class="max-w-6xl mx-auto px-5 md:px-6 py-3 md:py-5 flex items-center justify-between gap-4">
-    <a href="#top" class="font-display font-bold text-2xl tracking-tight">HIERRO</a>
+    <a href="#top" class="font-display font-bold text-2xl tracking-tight">HIERROFIT</a>
     <!-- MOBILE: removed "flex-wrap" here too; smaller gap between items on phones (gap-3), original gap on desktop (md:gap-6). -->
     <div class="flex items-center gap-3 md:gap-6 text-[15px] font-medium">
       <!-- MOBILE: "hidden md:inline" = hidden on phones (they live in the ☰ menu instead), shown from 768px wide. -->
@@ -115,7 +115,7 @@
   </div>
   <!-- MOBILE: photo 440px tall on phones (600px was taller than the whole screen); 600px on desktop. -->
   <div class="flex-[1_1_400px] min-w-0 h-[440px] md:h-[600px] rounded-[28px] overflow-hidden border border-gold bg-night">
-    <img th:src="@{/images/hero.jpg}" src="/images/hero.jpg" alt="HIERRO coach after a gym session"
+    <img th:src="@{/images/hero.jpg}" src="/images/hero.jpg" alt="HIERROFIT coach after a gym session"
          class="w-full h-full object-cover" style="object-position: 50% 62%">
   </div>
 </section>
@@ -207,7 +207,19 @@
       <a href="https://instagram.com/emmarchiee" class="font-medium hover:text-gold">@emmarchiee on Instagram</a>
     </div>
     <form th:action="@{/contact}" action="/contact" method="post" class="flex-[1_1_460px] min-w-0 flex flex-col gap-4">
-      <p th:if="${param.sent}" class="rounded-2xl border border-gold px-4 py-3 font-medium">Thanks! Your message has been sent. I'll be in touch soon.</p>
+      <p th:if="${param.sent}" class="rounded-2xl border border-gold px-4 py-3 font-medium">Thanks! Your message has been sent. Check your inbox for a confirmation email.</p>
+      <!-- DAY 2: shown if the server rejected the form (e.g. missing name or invalid email). -->
+      <p th:if="${param.error}" class="rounded-2xl border border-red-500 px-4 py-3 font-medium">Something wasn't quite right. Please check your name and email and try again.</p>
+      <!-- DAY 2: hidden marketing fields. The script at the bottom fills them from the link
+           (?utm_source=instagram&utm_campaign=bio) so we know which ad or post brought each lead. -->
+      <input type="hidden" name="utmSource" id="utmSource">
+      <input type="hidden" name="utmCampaign" id="utmCampaign">
+      <input type="hidden" name="referrer" id="referrer">
+      <!-- DAY 2: SPAM TRAP. Hidden from people (off-screen) and from screen readers (aria-hidden);
+           bots fill in every field, so if this has a value the server ignores the submission. -->
+      <div aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
       <label class="flex flex-col gap-2 text-sm font-medium">Name
         <!-- MOBILE: autocomplete="name" lets phones offer to fill in the name. Removed "h-13" (not a real Tailwind class, it did nothing).
              "text-base" (16px) stops iPhones zooming in when the box is tapped. -->
@@ -221,6 +233,8 @@
         <textarea name="goal" rows="4" class="py-3.5 px-4 rounded-2xl border border-[#E3DCC9] dark:border-[#2E2A20] bg-white dark:bg-nightcard text-base"></textarea>
       </label>
       <!-- MOBILE: full-width Send button on phones; from 640px it's normal size and left-aligned (sm:self-start). -->
+      <!-- DAY 2: UK GDPR: tell people what we do with their details, at the point we collect them. -->
+      <p class="text-sm text-[#575247] dark:text-[#ABA595]">We'll only use your details to reply to your enquiry and send you a confirmation email.</p>
       <button type="submit" class="w-full sm:w-auto sm:self-start bg-gold text-ink px-7 py-4 rounded-full font-semibold hover:brightness-110">Send message</button>
     </form>
   </div>
@@ -230,7 +244,7 @@
 <footer class="border-t border-[#E3DCC9] dark:border-[#2E2A20]">
   <!-- MOBILE: slightly narrower side margins on phones (px-5), matching the rest of the page. -->
   <div class="max-w-6xl mx-auto px-5 md:px-6 py-8 flex flex-wrap gap-4 justify-between text-sm text-[#575247] dark:text-[#ABA595]">
-    <span>© 2026 HIERRO</span>
+    <span>© 2026 HIERROFIT</span>
     <span>Privacy · Terms</span>
   </div>
 </footer>
@@ -252,6 +266,23 @@
       menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
+
+  // DAY 2: MARKETING. Remember where the visitor came from (UTM tags in the link, or the referring site),
+  // even if they browse around first, then put it in the form's hidden fields.
+  // sessionStorage = remembered only for this browser tab, cleared when it closes.
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    function remember(key, value) {
+      try {
+        if (value) sessionStorage.setItem(key, value);
+        return sessionStorage.getItem(key) || '';
+      } catch (e) { return value || ''; }
+    }
+    var external = document.referrer && document.referrer.indexOf(location.host) === -1 ? document.referrer : '';
+    document.getElementById('utmSource').value = remember('utm_source', params.get('utm_source'));
+    document.getElementById('utmCampaign').value = remember('utm_campaign', params.get('utm_campaign'));
+    document.getElementById('referrer').value = remember('referrer', external).slice(0, 500);
+  })();
 
   document.getElementById('themeToggle').addEventListener('click', function () {
     var dark = document.documentElement.classList.toggle('dark');
