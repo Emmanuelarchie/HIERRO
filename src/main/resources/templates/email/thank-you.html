@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  DAY 2: The thank-you email the customer receives.
+  Emails are NOT like web pages: many email apps (Gmail, Outlook) ignore modern CSS,
+  <style> blocks, and Tailwind. So this uses old-school tables and inline style="..."
+  on every element, which is the reliable way to design emails.
+  th:text="${name}" inserts the customer's name (Thymeleaf escapes it, so it's safe).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanks for getting in touch with HIERROFIT</title>
+</head>
+<body style="margin:0; padding:0; background:#0A0A0A;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <!-- 560px wide on desktop; shrinks on phones -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+               style="max-width:560px; background:#141310; border:1px solid #2E2A20; border-radius:20px;">
+          <tr>
+            <td style="padding:32px 32px 8px; font-family:Arial, Helvetica, sans-serif; font-size:24px; font-weight:bold; letter-spacing:1px; color:#F5F1E6;">
+              HIERROFIT
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px;">
+              <div style="height:3px; width:48px; background:#D4AF37;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:22px; font-weight:bold; color:#F5F1E6;">
+              Thanks, <span th:text="${name}">there</span>!
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#ABA595;">
+              I've got your message and I'll be in touch within 24 hours to arrange your free consultation.
+              We'll talk about your goals, your week, and the kind of plan that will actually fit your life.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#ABA595;">
+              In the meantime, follow along on Instagram for training tips and updates on the HIERROFIT app.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 32px 0;">
+              <a href="https://instagram.com/emmarchiee"
+                 style="display:inline-block; background:#D4AF37; color:#0D0D0D; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; text-decoration:none; padding:14px 28px; border-radius:999px;">
+                Follow @emmarchiee
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px 32px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#F5F1E6;">
+              Speak soon,<br>
+              <strong>Emmanuel</strong><br>
+              <span style="color:#ABA595;">Coach &amp; founder, HIERROFIT</span>
+            </td>
+          </tr>
+        </table>
+        <p style="max-width:560px; margin:16px auto 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#6E695E;">
+          You're receiving this because you contacted HIERROFIT through our website.
+          We only use your details to reply to your enquiry.
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
