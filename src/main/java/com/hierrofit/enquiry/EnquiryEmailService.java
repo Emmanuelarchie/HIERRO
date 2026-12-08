@@ -130,12 +130,14 @@ public class EnquiryEmailService {
         helper.setTo(owner);
         // Reply-To = the customer, so pressing "Reply" in your inbox answers them directly.
         helper.setReplyTo(enquiry.getEmail());
-        helper.setSubject("New HIERROFIT enquiry: " + enquiry.getName());
+        helper.setSubject("New HIERROFIT " + valueOrDash(enquiry.getRole()) + ": " + enquiry.getName());
         helper.setText("""
                 New enquiry #%d
 
                 Name:   %s
                 Email:  %s
+                Role:     %s
+                Location: %s
                 Goal:   %s
 
                 Source:   %s
@@ -146,6 +148,8 @@ public class EnquiryEmailService {
                 enquiry.getId(),
                 enquiry.getName(),
                 enquiry.getEmail(),
+                valueOrDash(enquiry.getRole()),
+                valueOrDash(enquiry.getLocation()),
                 valueOrDash(enquiry.getGoal()),
                 valueOrDash(enquiry.getUtmSource()),
                 valueOrDash(enquiry.getUtmCampaign()),

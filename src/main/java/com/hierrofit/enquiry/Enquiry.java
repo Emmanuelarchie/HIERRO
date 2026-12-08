@@ -35,6 +35,16 @@ public class Enquiry {
     @Column(length = 2000)
     private String goal;
 
+    // "client", "coach" or "founder". Lets you COUNT sign-ups of each kind:
+    //   SELECT role, COUNT(*) FROM enquiries GROUP BY role;
+    // That count is traction evidence for the visa. Older rows (before this column existed) are empty.
+    @Column(length = 20)
+    private String role;
+
+    // Where they are, e.g. "Manchester, UK". Shows where demand comes from.
+    @Column(length = 120)
+    private String location;
+
     // MARKETING DATA: where the visitor came from, e.g. source "instagram", campaign "bio".
     // Read from the link's ?utm_source=...&utm_campaign=... tags. Lets you see which ads bring leads.
     @Column(length = 100)
@@ -68,11 +78,13 @@ public class Enquiry {
     protected Enquiry() {
     }
 
-    public Enquiry(String name, String email, String goal,
+    public Enquiry(String name, String email, String goal, String role, String location,
                    String utmSource, String utmCampaign, String referrer) {
         this.name = name;
         this.email = email;
         this.goal = goal;
+        this.role = role;
+        this.location = location;
         this.utmSource = utmSource;
         this.utmCampaign = utmCampaign;
         this.referrer = referrer;
@@ -84,6 +96,8 @@ public class Enquiry {
     public String getName() { return name; }
     public String getEmail() { return email; }
     public String getGoal() { return goal; }
+    public String getRole() { return role; }
+    public String getLocation() { return location; }
     public String getUtmSource() { return utmSource; }
     public String getUtmCampaign() { return utmCampaign; }
     public String getReferrer() { return referrer; }

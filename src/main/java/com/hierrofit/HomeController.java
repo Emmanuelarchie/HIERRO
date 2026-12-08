@@ -55,6 +55,8 @@ public class HomeController {
                 form.name().trim(),
                 form.email().trim(),
                 trimOrNull(form.goal()),
+                form.role(),
+                trimOrNull(form.location()),
                 trimOrNull(form.utmSource()),
                 trimOrNull(form.utmCampaign()),
                 trimOrNull(form.referrer())));
