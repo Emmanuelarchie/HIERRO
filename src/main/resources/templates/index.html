@@ -1,17 +1,13 @@
 <!doctype html>
-<!-- MOBILE: "scroll-smooth" makes menu links (#about, #contact...) glide to the section instead of jumping. -->
 <html lang="en" class="scroll-smooth" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="utf-8">
-  <!-- MOBILE: "viewport-fit=cover" lets the page use the full screen on iPhones with a notch / rounded corners. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- MOBILE: theme-color tints the phone browser's address bar to match the site: ivory in light mode, black in dark mode. -->
   <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
   <title>HIERROFIT | Find Your Personal Trainer Online or In Person</title>
   <meta name="description" content="Get gym fit and health fit. HIERROFIT connects you with qualified personal trainers, nutrition coaches, physios and private GPs. Online anywhere, in person across the UK.">
 
-  <!-- Pick light/dark before the page paints, so it doesn't flash -->
   <script>
     (function () {
       var saved = null;
@@ -21,45 +17,29 @@
     })();
   </script>
 
-  <!-- FONTS: Archivo (headings) and Manrope (body text), both free from Google Fonts.
-       Archivo is a "variable" font: "wdth,wght@100..125,500..900" downloads ONE file that can be
-       any width from 100% (normal) to 125% (expanded) and any weight from 500 to 900 (black).
-       We use it wide and heavy for an athletic, premium look (see .font-display below). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Headings: Archivo stretched to 115% width. Wide, bold letters read as strong and sporty.
-       (125% is the widest, but it pushes long words off small phone screens.) */
     .font-display { font-stretch: 115%; }
 
-    /* MATCH DEMO (How it works). */
-    /* A new coach card slides in from the right. */
     @keyframes matchIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
     .match-in { animation: matchIn .45s cubic-bezier(.2,.8,.2,1); }
-    /* The gold ring fills up: "stroke-dashoffset" is how much of the circle's outline is hidden.
-       JavaScript lowers it, and this transition animates the change over 1.1s. */
     .match-ring { transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
-    /* "Why we matched you" ticks start hidden and slide up into view one by one. */
     .match-tick { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
     .match-tick.show { opacity: 1; transform: none; }
-    /* The chosen time slot turns gold. */
     .match-slot.selected { background: #D4AF37; border-color: #D4AF37; color: #0D0D0D; }
-    /* "Book now" shrinks slightly when pressed. */
     .match-book.pressed { transform: scale(.96); }
-    /* The "Booked!" screen fades in, and its tick pops in with a little bounce. */
     #matchBooked { opacity: 0; pointer-events: none; transition: opacity .3s; }
     #matchBooked.show { opacity: 1; pointer-events: auto; }
     #matchBooked .match-check { transform: scale(.5); transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
     #matchBooked.show .match-check { transform: scale(1); }
-    /* ACCESSIBILITY: people who turn on "Reduce motion" on their device get no animations. */
     @media (prefers-reduced-motion: reduce) {
       .match-in { animation: none; }
       .match-ring, .match-tick, #matchBooked, #matchBooked .match-check { transition: none; }
     }
   </style>
 
-  <!-- Tailwind (CDN for development; we'll switch to a built CSS file before going live) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -82,48 +62,29 @@
     }
   </script>
 </head>
-<!-- MOBILE: "[&_section]:scroll-mt-20" gives every <section> 5rem of top space when scrolled to,
-     so its heading isn't hidden underneath the sticky header. -->
 <body class="[&_section]:scroll-mt-20 bg-ivory text-ink dark:bg-night dark:text-[#F5F1E6] font-sans antialiased transition-colors">
 
-<!-- NAV -->
-<!-- MOBILE: "sticky top-0" keeps the menu visible while scrolling (handy on long phone pages).
-     "z-50" keeps it above other content; "bg-.../90 backdrop-blur" = 90% solid background with a blur behind it. -->
 <header class="sticky top-0 z-50 border-b border-[#E3DCC9] dark:border-[#2E2A20] bg-ivory/90 dark:bg-night/90 backdrop-blur">
-  <!-- MOBILE: removed "flex-wrap" so the menu can never wrap onto 2-3 messy lines.
-       Smaller padding on phones (px-5 py-3); the original spacing from 768px up (md:px-6 md:py-5). -->
   <nav class="max-w-6xl mx-auto px-5 md:px-6 py-3 md:py-5 flex items-center justify-between gap-4">
     <a href="#top" class="font-display font-bold text-2xl tracking-tight">HIERROFIT</a>
-    <!-- MOBILE: removed "flex-wrap" here too; smaller gap between items on phones (gap-3), original gap on desktop (md:gap-6). -->
     <div class="flex items-center gap-3 md:gap-6 text-[15px] font-medium">
 
-      <!-- MOBILE: "hidden md:inline" = hidden on phones (they live in the ☰ menu instead), shown from 768px wide. -->
-      <!-- Desktop links (hidden on phones) -->
       <a href="#how" class="hidden md:inline hover:text-gold">Affordable trainers</a>
       <a href="#coaches" class="hidden md:inline hover:text-gold">For coaches</a>
       <a href="#founder" class="hidden md:inline hover:text-gold">Founder</a>
       
       <button id="themeToggle" type="button" aria-label="Switch light or dark mode"
               class="w-11 h-11 rounded-full border border-[#E3DCC9] dark:border-[#2E2A20] bg-white dark:bg-nightcard flex items-center justify-center">
-        <!-- moon (shown in light mode) -->
         <svg class="dark:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <!-- sun (shown in dark mode) -->
         <svg class="hidden dark:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <!-- MOBILE: "hidden md:inline-flex" hides this button on phones to save space; the ☰ menu has its own copy. -->
       <a href="#join" data-role="client" class="hidden md:inline-flex bg-gold text-ink px-5 py-3 rounded-full font-semibold hover:brightness-110">Get early access</a>
-      <!-- MOBILE: new ☰ button. "md:hidden" = only shown on phones. 44x44px (w-11 h-11) is Apple's minimum tap size.
-           aria-label / aria-expanded / aria-controls tell screen readers what it does and whether the menu is open. -->
-      <!-- Phone menu button (hidden on desktop) -->
       <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"
               class="md:hidden w-11 h-11 rounded-full border border-[#E3DCC9] dark:border-[#2E2A20] bg-white dark:bg-nightcard flex items-center justify-center">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </nav>
-  <!-- MOBILE: new drop-down menu for phones. Starts "hidden"; the script at the bottom removes "hidden" to open it.
-       "md:hidden" keeps it hidden on desktop even if it was left open. Links are full-width ("block py-3.5") so they're easy to tap. -->
-  <!-- Phone menu panel -->
   <div id="mobileMenu" class="hidden md:hidden border-t border-[#E3DCC9] dark:border-[#2E2A20] px-5 pb-5">
     <a href="#how" class="block py-3.5 text-lg font-medium border-b border-[#E3DCC9] dark:border-[#2E2A20]">Find a trainer</a>
     <a href="#coaches" class="block py-3.5 text-lg font-medium border-b border-[#E3DCC9] dark:border-[#2E2A20]">For coaches</a>
@@ -133,14 +94,12 @@
 </header>
 
 <main>
-<!-- HERO: what HIERROFIT is, in one line. Platform first: clients find trainers, coaches join. -->
 <section id="top" class="max-w-6xl mx-auto px-5 md:px-6 pt-10 md:pt-20 pb-12 md:pb-16 flex flex-wrap items-center gap-8 md:gap-12">
   <div class="flex-[1_1_460px] min-w-0 flex flex-col gap-6">
     <p class="text-sm font-semibold tracking-widest uppercase text-[#575247] dark:text-[#ABA595]">Affordable personal training · Online anywhere · In person across the UK</p>
     <h1 class="font-display font-bold text-[2.6rem] sm:text-5xl md:text-7xl leading-[1.02] tracking-tight">Find your personal trainer.<br><span class="text-gold">Online, anywhere.</span><br>In person across the UK.</h1>
     <p class="text-base md:text-lg leading-relaxed text-[#575247] dark:text-[#ABA595] max-w-xl">Get gym fit and health fit. HIERROFIT connects you with qualified personal trainers, nutrition coaches, physios and private GPs. Train online from anywhere in the world, or in person across the UK.</p>
     <div class="flex flex-wrap gap-3">
-      <!-- data-role pre-selects the matching option in the early-access form (script at the bottom) -->
       <a href="#join" data-role="client" class="w-full sm:w-auto text-center bg-gold text-ink px-7 py-4 rounded-full font-semibold hover:brightness-110">Find my trainer</a>
       <a href="#coaches" class="w-full sm:w-auto text-center border border-[#E3DCC9] dark:border-[#2E2A20] px-7 py-4 rounded-full font-semibold hover:border-gold">I'm a coach</a>
     </div>
@@ -151,7 +110,6 @@
   </div>
 </section>
 
-<!-- TRUST STRIP: the promises the platform makes about every coach -->
 <section class="border-y border-[#E3DCC9] dark:border-[#2E2A20]">
   <div class="max-w-6xl mx-auto px-5 md:px-6 py-6 md:py-7 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-sm md:text-base font-medium">
     <div>Qualified coaches </div>
@@ -160,8 +118,6 @@
   </div>
 </section>
 
-<!-- HOW IT WORKS: three steps on the left, an animated "top matches + instant booking" phone demo on the right.
-     On phones the two stack (steps first, then the phone). -->
 <section id="how" class="max-w-6xl mx-auto px-5 md:px-6 py-16 md:py-24 flex flex-col gap-8 md:gap-10">
   <div class="max-w-2xl flex flex-col gap-3">
     <p class="text-sm font-semibold tracking-widest uppercase text-gold">For clients · How it works</p>
@@ -192,18 +148,13 @@
       </li>
     </ol>
 
-    <!-- PHONE DEMO. The coach card is built by JavaScript (see "MATCH DEMO" at the bottom of the page).
-         It plays by itself: match score fills up, reasons appear, a time is picked, "Booked!".
-         Visitors can also tap the dots, pick a time and press Book now themselves. -->
     <div id="matchDemo" class="flex flex-col items-center gap-4">
       <div class="relative w-[300px] h-[650px] rounded-[44px] bg-night border-[10px] border-[#1c1a15] shadow-2xl px-4 pt-10 pb-4 flex flex-col gap-3">
         <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 rounded-full bg-[#1c1a15]"></div>
         <p class="text-center text-[#F5F1E6] font-display text-sm tracking-wide">Your top matches</p>
-        <!-- What the client answered in step 1 -->
         <p class="self-center text-[11px] text-[#ABA595] border border-[#2E2A20] rounded-full px-3 py-1">Goal: build strength · Online · Evenings</p>
         <div class="relative flex-1 rounded-3xl overflow-hidden bg-ivory text-ink">
           <div id="matchCard" class="h-full"></div>
-          <!-- Confirmation that covers the card after "Book now" -->
           <div id="matchBooked" role="status" class="absolute inset-0 bg-ink/95 text-[#F5F1E6] flex flex-col items-center justify-center gap-3 p-6 text-center">
             <span class="match-check w-16 h-16 rounded-full bg-gold text-ink text-3xl font-bold flex items-center justify-center">✓</span>
             <p class="font-display text-2xl">Booked!</p>
@@ -211,10 +162,7 @@
             <button type="button" class="match-again text-sm text-gold underline">Back to matches</button>
           </div>
         </div>
-        <!-- 1 of 3, 2 of 3, 3 of 3 -->
         <div id="matchDots" class="flex justify-center items-center gap-2"></div>
-        <!-- Matches are a suggestion, not a limit: clients can open the full list and pick ANY coach.
-             (Until the coach directory exists, this goes to the early-access form.) -->
         <a href="#join" data-role="client" class="text-center text-[13px] font-semibold text-gold hover:underline">Browse all coaches →</a>
       </div>
       <p class="text-sm text-[#575247] dark:text-[#ABA595] text-center">Book one of your top matches, or <strong>pick any coach you like</strong>.</p>
@@ -223,14 +171,11 @@
   </div>
 </section>
 
-<!-- WHAT YOU CAN GET: training is the core, plus meal plans, recovery support and health checks.
-     Health services must come from registered providers (e.g. CQC-registered clinics in England). -->
 <section id="services" class="max-w-6xl mx-auto px-5 md:px-6 pb-16 md:pb-24 flex flex-col gap-8">
   <div class="max-w-2xl flex flex-col gap-3">
     <p class="text-sm font-semibold tracking-widest uppercase text-gold">More than training</p>
     <h2 class="font-display text-3xl md:text-4xl leading-tight tracking-tight">Everything your goal needs, in one place.</h2>
   </div>
-  <!-- 4 cards: 1 column on phones, 2 on tablets, 4 on large screens -->
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
     <div class="bg-white dark:bg-nightcard border border-[#E3DCC9] dark:border-[#2E2A20] rounded-3xl p-7 flex flex-col gap-3">
       <span class="text-3xl" aria-hidden="true">🏋️</span>
@@ -255,14 +200,12 @@
   </div>
 </section>
 
-<!-- FOR COACHES: recruit trainers onto the platform -->
 <section id="coaches" class="max-w-6xl mx-auto px-5 md:px-6 pb-16 md:pb-24">
   <div class="bg-ink dark:bg-[#1A1712] text-[#F5F1E6] rounded-[28px] md:rounded-[32px] p-7 md:p-14 flex flex-wrap gap-8 items-center justify-between">
     <div class="flex-[1_1_420px] min-w-0 flex flex-col gap-4">
       <p class="text-sm font-semibold tracking-widest uppercase text-gold">For coaches</p>
       <h2 class="font-display text-3xl md:text-4xl tracking-tight">Coach on HIERROFIT.</h2>
       <p class="text-[17px] opacity-85">Coach online from anywhere, or in person across the UK. Join as one of our founding coaches. Already qualified or just starting out, you're welcome to apply.</p>
-      <!-- BENEFITS, not requirements: coaches GAIN things by joining. -->
       <ul class="list-disc pl-5 leading-loose text-[15px] opacity-90">
         <li>Access to qualifications at discounted prices, such as Level 2 Gym Instructor, Level 3 Personal Trainer, nutrition and first aid</li>
         <li>Help getting insured, so you can train clients with confidence</li>
@@ -274,12 +217,9 @@
   </div>
 </section>
 
-<!-- FOUNDER: who built it, and training with the founder as the first coach -->
 <section id="founder" class="bg-white dark:bg-nightcard border-y border-[#E3DCC9] dark:border-[#2E2A20]">
   <div class="max-w-6xl mx-auto px-5 md:px-6 py-16 md:py-24 flex flex-col gap-12">
     <div class="flex flex-wrap gap-8 md:gap-12">
-      <!-- FOUNDER PHOTO: static/images/founder.jpg. "object-cover" fills the box without stretching;
-           "object-position: 50% 30%" keeps the face in view when the sides or bottom get cropped. -->
       <div class="flex-[1_1_360px] min-w-0 h-[380px] md:h-[520px] rounded-[28px] overflow-hidden border border-gold bg-night">
         <img th:src="@{/images/founder.jpg}" src="/images/founder.jpg" alt="Emmanuel, founder of HIERROFIT"
              loading="lazy" class="w-full h-full object-cover" style="object-position: 50% 30%">
@@ -302,7 +242,6 @@
         <h4 class="font-display text-2xl">Starter</h4>
         <p class="text-[#575247] dark:text-[#ABA595]">A 4-week plan to build a stronger, fitter you. Follow it on your own, at home or in the gym.</p>
         <p class="font-display text-3xl font-bold">£20</p>
-        <!-- WHAT'S INSIDE THE STARTER PLAN: three programmes, then how the week is split between them. -->
         <div class="flex flex-col gap-3 text-[14px] leading-relaxed">
           <div>
             <p class="font-display text-[15px] font-bold text-gold">Super Abs Program</p>
@@ -316,7 +255,6 @@
             <p class="font-display text-[15px] font-bold text-gold">Lower Body &amp; Glutes</p>
             <p class="text-[#575247] dark:text-[#ABA595]">Squats, lunges, hip thrusts and hamstring work to build strong legs and glutes.</p>
           </div>
-          <!-- The weekly split: day on the left, session on the right -->
           <div class="rounded-2xl border border-[#E3DCC9] dark:border-[#2E2A20] p-4">
             <p class="text-[12px] font-semibold uppercase tracking-wider text-[#575247] dark:text-[#ABA595] mb-2">Your weekly split</p>
             <dl class="grid grid-cols-[3rem_1fr] gap-y-1">
@@ -349,8 +287,6 @@
         <a href="#join" data-role="founder" class="mt-auto text-center border border-[#E3DCC9] dark:border-[#2E2A20] rounded-full py-3.5 font-semibold hover:border-gold">Choose 1:1</a>
       </div>
     </div>
-    <!-- PROGRESS GUARANTEE: applies to Online Coaching and 1:1 (Starter is self-led, so it isn't included).
-         Keep the conditions clear and honour them: a guarantee in an advert is a promise under UK consumer law. -->
     <div class="rounded-3xl border-2 border-gold p-6 md:p-8 flex flex-col md:flex-row gap-4 md:gap-6 md:items-center">
       <span class="shrink-0 w-14 h-14 rounded-full bg-gold text-ink text-2xl font-bold flex items-center justify-center" aria-hidden="true">✓</span>
       <div class="flex flex-col gap-2">
@@ -362,15 +298,6 @@
   </div>
 </section>
 
-<!-- RESULTS: before & after photos of real clients.
-     HOW TO ADD A CLIENT:
-       1. Get the client's WRITTEN permission to use their photos and first name.
-       2. Put the photos in src/main/resources/static/images/results/ (e.g. client1-before.jpg, client1-after.jpg).
-       3. In a card below, replace each grey placeholder <div> with:
-            <img th:src="@{/images/results/client1-before.jpg}" src="/images/results/client1-before.jpg"
-                 alt="Client 1 before" loading="lazy" class="w-full h-full object-cover">
-       4. Fill in their first name, time frame, result and quote (in their own words).
-     Remove any card you don't have a real client for before the site goes live. -->
 <section id="results" class="max-w-6xl mx-auto px-5 md:px-6 py-16 md:py-24 flex flex-col gap-8">
   <div class="max-w-2xl flex flex-col gap-3">
     <p class="text-sm font-semibold tracking-widest uppercase text-gold">Real results</p>
@@ -378,7 +305,6 @@
   </div>
   <div class="grid md:grid-cols-3 gap-5">
 
-    <!-- CLIENT CARD 1 (copy this whole <article> for more clients) -->
     <article class="bg-white dark:bg-nightcard border border-[#E3DCC9] dark:border-[#2E2A20] rounded-3xl overflow-hidden flex flex-col">
       <div class="grid grid-cols-2 gap-px bg-[#E3DCC9] dark:bg-[#2E2A20]">
         <div class="relative aspect-[3/4] bg-ivory dark:bg-night">
@@ -397,7 +323,6 @@
       </div>
     </article>
 
-    <!-- CLIENT CARD 2 -->
     <article class="bg-white dark:bg-nightcard border border-[#E3DCC9] dark:border-[#2E2A20] rounded-3xl overflow-hidden flex flex-col">
       <div class="grid grid-cols-2 gap-px bg-[#E3DCC9] dark:bg-[#2E2A20]">
         <div class="relative aspect-[3/4] bg-ivory dark:bg-night">
@@ -416,7 +341,6 @@
       </div>
     </article>
 
-    <!-- CLIENT CARD 3 -->
     <article class="bg-white dark:bg-nightcard border border-[#E3DCC9] dark:border-[#2E2A20] rounded-3xl overflow-hidden flex flex-col">
       <div class="grid grid-cols-2 gap-px bg-[#E3DCC9] dark:bg-[#2E2A20]">
         <div class="relative aspect-[3/4] bg-ivory dark:bg-night">
@@ -439,7 +363,6 @@
   <p class="text-xs text-[#575247] dark:text-[#ABA595]">Real clients, shared with their permission. Individual results vary.</p>
 </section>
 
-<!-- EARLY ACCESS: one form for clients, coaches and founder clients. Saved to the database with a "role". -->
 <section id="join">
   <div class="max-w-6xl mx-auto px-5 md:px-6 py-16 md:py-24 flex flex-wrap gap-8 md:gap-12">
     <div class="flex-[1_1_360px] min-w-0 flex flex-col gap-4">
@@ -456,11 +379,8 @@
       <div aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;">
         <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <!-- role: who is signing up. The server only accepts these three values (EnquiryForm). -->
       <label class="flex flex-col gap-2 text-sm font-medium">I am…
         <select id="role" name="role" required class="py-3.5 px-4 rounded-2xl border border-[#E3DCC9] dark:border-[#2E2A20] bg-white dark:bg-nightcard text-base">
-          <!-- Each "value" is what gets saved in the database "role" column.
-               The server only accepts the values listed in EnquiryForm (@Pattern), so add new ones there too. -->
           <option value="client">Looking for a trainer near me</option>
           <option value="nutrition">Looking for a nutrition plan</option>
           <option value="gp">Looking for online private GP services</option>
@@ -486,8 +406,6 @@
     </form>
   </div>
 </section>
-<!-- HELP SHAPE HIERROFIT: anonymous suggestion box. Sends to POST /suggest (SuggestionController),
-     saved in the "suggestions" table. Email is optional and only used to reply. -->
 <section id="suggest" class="max-w-6xl mx-auto px-5 md:px-6 pb-16 md:pb-24">
   <div class="bg-white dark:bg-nightcard border border-[#E3DCC9] dark:border-[#2E2A20] rounded-[28px] p-7 md:p-12 flex flex-wrap gap-8 md:gap-12">
     <div class="flex-[1_1_320px] min-w-0 flex flex-col gap-3">
@@ -499,7 +417,6 @@
     <form th:action="@{/suggest}" action="/suggest" method="post" class="flex-[1_1_420px] min-w-0 flex flex-col gap-4">
       <p th:if="${param.suggested}" class="rounded-2xl border border-gold px-4 py-3 font-medium">Thank you! Your idea has been sent.</p>
       <p th:if="${param.suggestError}" class="rounded-2xl border border-red-500 px-4 py-3 font-medium">Please write your idea (and check your email, if you added one), then try again.</p>
-      <!-- Spam trap (honeypot), hidden from people -->
       <div aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;">
         <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
@@ -516,7 +433,6 @@
 </main>
 
 <footer class="border-t border-[#E3DCC9] dark:border-[#2E2A20]">
-  <!-- MOBILE: slightly narrower side margins on phones (px-5), matching the rest of the page. -->
   <div class="max-w-6xl mx-auto px-5 md:px-6 py-8 flex flex-wrap gap-4 justify-between text-sm text-[#575247] dark:text-[#ABA595]">
     <span>© 2026 HIERROFIT</span>
     <span>Privacy · Terms</span>
@@ -524,16 +440,12 @@
 </footer>
 
 <script>
-  // MOBILE: new code for the phone ☰ menu.
-  var menuBtn = document.getElementById('menuToggle');   // the ☰ button
-  var menu = document.getElementById('mobileMenu');      // the drop-down panel
-  // Tapping ☰ shows/hides the menu. classList.toggle('hidden') returns true if it ADDED "hidden" (menu now closed),
-  // so "=== false" means the menu is now open. aria-expanded tells screen readers the current state.
+  var menuBtn = document.getElementById('menuToggle');
+  var menu = document.getElementById('mobileMenu');
   menuBtn.addEventListener('click', function () {
     var open = menu.classList.toggle('hidden') === false;
     menuBtn.setAttribute('aria-expanded', open);
   });
-  // After tapping a link in the menu, close the menu so it doesn't cover the section you jumped to.
   menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       menu.classList.add('hidden');
@@ -541,9 +453,6 @@
     });
   });
 
-  // DAY 2: MARKETING. Remember where the visitor came from (UTM tags in the link, or the referring site),
-  // even if they browse around first, then put it in the form's hidden fields.
-  // sessionStorage = remembered only for this browser tab, cleared when it closes.
   (function () {
     var params = new URLSearchParams(window.location.search);
     function remember(key, value) {
@@ -558,7 +467,6 @@
     document.getElementById('referrer').value = remember('referrer', external).slice(0, 500);
   })();
 
-  // Buttons with data-role (e.g. "Apply as a coach") pre-select that option in the early-access form.
   var roleSelect = document.getElementById('role');
   document.querySelectorAll('[data-role]').forEach(function (el) {
     el.addEventListener('click', function () { roleSelect.value = el.getAttribute('data-role'); });
@@ -569,15 +477,10 @@
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
   });
 
-  // ===== MATCH DEMO (How it works) =====
-  // Shows a client's top 3 coaches: the match score fills up, the reasons appear,
-  // a time is picked and the session is booked instantly. Then the next coach, on a loop.
   (function () {
     var demo = document.getElementById('matchDemo');
     if (!demo) return;
 
-    // EXAMPLE coaches (made up, labelled on the page). Later: rows from a "coaches" table,
-    // and "score" worked out by a MatchService in Java from the client's answers.
     var coaches = [
       { name: 'Emmanuel', initials: 'EA', city: 'UK', score: 96, speciality: 'Strength & body recomposition',
         bg: 'linear-gradient(135deg,#D4AF37,#7a5c12)',
@@ -614,15 +517,14 @@
     var booked = document.getElementById('matchBooked');
     var bookedText = document.getElementById('matchBookedText');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var CIRCUMFERENCE = 2 * Math.PI * 28; // the ring is a circle with radius 28
-    var idx = 0;          // which coach is showing (0, 1 or 2)
-    var timers = [];      // every pending step of the animation, so we can cancel them all at once
-    var stopped = false;  // true once the visitor taps something: autoplay then stops for good
+    var CIRCUMFERENCE = 2 * Math.PI * 28;
+    var idx = 0;
+    var timers = [];
+    var stopped = false;
 
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-    // 1. DOTS under the card: the current one is a wide gold pill.
     function renderDots() {
       dots.innerHTML = coaches.map(function (c, i) {
         return '<button type="button" data-dot="' + i + '" aria-label="Match ' + (i + 1) + ': ' + c.name + '" class="h-2.5 rounded-full transition-all ' +
@@ -630,7 +532,6 @@
       }).join('');
     }
 
-    // 2. BUILD the card for coach number i. If "animate" is false it appears already finished.
     function render(i, animate) {
       var c = coaches[i];
       card.innerHTML =
@@ -642,7 +543,6 @@
         '</div>' +
         '<div class="p-4 flex flex-col gap-3">' +
           '<div class="flex items-center gap-3">' +
-            // The match ring: a grey circle with a gold circle drawn on top of it
             '<div class="relative w-16 h-16 shrink-0">' +
               '<svg viewBox="0 0 64 64" class="w-16 h-16 -rotate-90">' +
                 '<circle cx="32" cy="32" r="28" fill="none" stroke="#E3DCC9" stroke-width="6"/>' +
@@ -666,7 +566,6 @@
           '<button type="button" class="match-book w-full bg-ink text-[#F5F1E6] rounded-full py-3 text-sm font-semibold transition-transform">Book now</button>' +
         '</div>';
 
-      // Replay the slide-in animation (removing then re-adding the class restarts it).
       card.classList.remove('match-in'); void card.offsetWidth; card.classList.add('match-in');
       renderDots();
 
@@ -677,7 +576,6 @@
       });
     }
 
-    // Fill the ring to the score and count the number up from 0.
     function fillRing(score) {
       card.querySelector('.match-ring').style.strokeDashoffset = String(CIRCUMFERENCE * (1 - score / 100));
       var num = card.querySelector('.match-num'), startTime = null;
@@ -690,7 +588,6 @@
       requestAnimationFrame(tick);
     }
 
-    // Jump straight to the finished state (full ring, all ticks showing).
     function finish() {
       var c = coaches[idx];
       card.querySelector('.match-ring').style.strokeDashoffset = String(CIRCUMFERENCE * (1 - c.score / 100));
@@ -703,7 +600,6 @@
       slot.classList.add('selected');
     }
 
-    // 3. BOOK: no approval step. Pick a time, press the button, it's confirmed.
     function book() {
       var slot = card.querySelector('.match-slot.selected') || card.querySelector('.match-slot');
       selectSlot(slot);
@@ -712,7 +608,6 @@
     }
     function hideBooked() { booked.classList.remove('show'); }
 
-    // 4. AUTOPLAY one coach: ring + ticks, pick a time (2.3s), press Book now (3s), next coach (5.4s).
     function play() {
       if (stopped || reduceMotion) return;
       clearTimers();
@@ -728,7 +623,6 @@
       later(function () { idx = (idx + 1) % coaches.length; play(); }, 5400);
     }
 
-    // 5. VISITOR TAKES OVER: stop the autoplay and finish whatever was half-animated.
     function takeOver() {
       if (stopped) return;
       stopped = true;
@@ -749,7 +643,6 @@
       if (again) { hideBooked(); }
     });
 
-    // 6. START: show the first coach, and only animate while the phone is on screen (saves battery).
     render(0, false);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {

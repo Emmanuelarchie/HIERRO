@@ -9,13 +9,6 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
-/**
- * Saves suggestions and emails you an alert for each one.
- *
- * Simpler than EnquiryEmailService on purpose: a suggestion is always saved in the
- * database first, so if the alert email fails you can still read it there.
- * That's why there's no retry job here.
- */
 @Service
 public class SuggestionService {
 
@@ -36,21 +29,14 @@ public class SuggestionService {
         this.owner = owner;
     }
 
-    /** Saves the suggestion and returns it (with its new id). */
     public Suggestion save(SuggestionForm form) {
         Suggestion saved = repository.save(new Suggestion(
                 form.text().trim(),
                 blankToNull(form.email())));
-        // Log the id only, never the text or email (keeps personal data out of log files).
         log.info("Saved suggestion {}", saved.getId());
         return saved;
     }
 
-    /**
-     * Emails you the suggestion, in the background (@Async) so the visitor doesn't wait.
-     * Called by the controller AFTER save(). (Calling it from inside this class would skip
-     * the @Async, because Spring adds that behaviour only to calls coming from outside.)
-     */
     @Async
     public void sendAlert(Long suggestionId) {
         if (from == null || from.isBlank()) {
@@ -62,7 +48,6 @@ public class SuggestionService {
                 SimpleMailMessage message = new SimpleMailMessage();
                 message.setFrom(from);
                 message.setTo(owner);
-                // If they left an email, "Reply" in your inbox goes straight to them.
                 if (s.getEmail() != null) {
                     message.setReplyTo(s.getEmail());
                 }

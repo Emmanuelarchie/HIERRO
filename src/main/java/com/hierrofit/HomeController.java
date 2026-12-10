@@ -21,32 +21,22 @@ public class HomeController {
     private final EnquiryRepository enquiryRepository;
     private final EnquiryEmailService emailService;
 
-    // DAY 2: Spring hands us the repository (database) and email service automatically.
     public HomeController(EnquiryRepository enquiryRepository, EnquiryEmailService emailService) {
         this.enquiryRepository = enquiryRepository;
         this.emailService = emailService;
     }
 
-    // Shows the homepage: src/main/resources/templates/index.html
     @GetMapping("/")
     public String home() {
         return "index";
     }
 
-    /**
-     * DAY 2: Receives the contact form.
-     *   1. Check the input is valid (@Valid uses the rules in EnquiryForm).
-     *   2. SAVE it to PostgreSQL first, so the lead is safe even if email fails.
-     *   3. Start the emails in the background and show "Thanks!" straight away.
-     */
     @PostMapping("/contact")
     public String contact(@Valid @ModelAttribute EnquiryForm form, BindingResult errors) {
-        // Spam trap: a bot filled in the hidden "website" field. Pretend it worked, save nothing.
         if (form.website() != null && !form.website().isBlank()) {
             log.info("Ignored a spam submission (honeypot filled)");
             return "redirect:/?sent#contact";
         }
-        // Invalid input (e.g. missing name, bad email): send them back with an error message.
         if (errors.hasErrors()) {
             return "redirect:/?error#contact";
         }
@@ -62,7 +52,7 @@ public class HomeController {
                 trimOrNull(form.referrer())));
         log.info("Saved enquiry {} (source: {})", enquiry.getId(), enquiry.getUtmSource());
 
-        emailService.sendEmailsFor(enquiry.getId()); // runs in the background (@Async)
+        emailService.sendEmailsFor(enquiry.getId());
         return "redirect:/?sent#contact";
     }
 

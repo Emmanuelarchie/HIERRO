@@ -1,11 +1,4 @@
 <!DOCTYPE html>
-<!--
-  DAY 2: The thank-you email the customer receives.
-  Emails are NOT like web pages: many email apps (Gmail, Outlook) ignore modern CSS,
-  <style> blocks, and Tailwind. So this uses old-school tables and inline style="..."
-  on every element, which is the reliable way to design emails.
-  th:text="${name}" inserts the customer's name (Thymeleaf escapes it, so it's safe).
--->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -16,7 +9,6 @@
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A;">
     <tr>
       <td align="center" style="padding:32px 16px;">
-        <!-- 560px wide on desktop; shrinks on phones -->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
                style="max-width:560px; background:#141310; border:1px solid #2E2A20; border-radius:20px;">
           <tr>

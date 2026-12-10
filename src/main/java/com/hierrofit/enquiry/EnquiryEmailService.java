@@ -17,17 +17,6 @@ import org.thymeleaf.context.Context;
 import java.time.Duration;
 import java.time.Instant;
 
-/**
- * Sends the two emails for each enquiry:
- *   1. a branded thank-you email to the CUSTOMER
- *   2. a "new enquiry" alert to YOU
- *
- * Resilience (so one failing part doesn't break anything):
- *  - @Async: emails are sent in the background, so the visitor sees "Thanks!" immediately.
- *  - The enquiry is already saved BEFORE we email, so the lead is never lost.
- *  - Outbox retry: if sending fails, the flags stay false and retryPending() tries again later.
- *  - Timeouts (in application.properties) stop a slow mail server from hanging the app.
- */
 @Service
 public class EnquiryEmailService {
 
@@ -35,13 +24,11 @@ public class EnquiryEmailService {
     private static final int MAX_ATTEMPTS = 5;
 
     private final EnquiryRepository repository;
-    private final JavaMailSender mailSender;      // Spring's email sender (configured by spring.mail.*)
-    private final ITemplateEngine templateEngine; // Thymeleaf, used here to build the HTML email
+    private final JavaMailSender mailSender;
+    private final ITemplateEngine templateEngine;
     private final String from;
     private final String owner;
 
-    // Spring "injects" these automatically (dependency injection): we just ask for them.
-    // @Value reads our own settings from application.properties.
     public EnquiryEmailService(EnquiryRepository repository,
                                JavaMailSender mailSender,
                                ITemplateEngine templateEngine,
@@ -54,19 +41,11 @@ public class EnquiryEmailService {
         this.owner = owner;
     }
 
-    /**
-     * Called by the controller right after saving a new enquiry.
-     * @Async = run on a background thread; the controller doesn't wait for it.
-     */
     @Async
     public void sendEmailsFor(Long enquiryId) {
         repository.findById(enquiryId).ifPresent(this::trySend);
     }
 
-    /**
-     * OUTBOX RETRY: every 5 minutes, find enquiries whose emails haven't all gone out
-     * (and are at least 2 minutes old) and try again.
-     */
     @Scheduled(fixedDelayString = "PT5M", initialDelayString = "PT1M")
     public void retryPending() {
         Instant before = Instant.now().minus(Duration.ofMinutes(2));
@@ -76,10 +55,8 @@ public class EnquiryEmailService {
         }
     }
 
-    /** Tries whichever emails haven't been sent yet, then saves the updated flags. */
     private void trySend(Enquiry enquiry) {
         if (from == null || from.isBlank()) {
-            // Email isn't set up yet (no MAIL_USERNAME). Keep the enquiry; send later once configured.
             log.warn("Email not configured (MAIL_USERNAME missing): enquiry {} saved, emails pending", enquiry.getId());
             return;
         }
@@ -95,15 +72,13 @@ public class EnquiryEmailService {
             }
             log.info("Emails sent for enquiry {}", enquiry.getId());
         } catch (MailException | MessagingException e) {
-            // Don't crash: log it. The flags stay false, so retryPending() will try again.
             log.warn("Email failed for enquiry {} (attempt {}): {}",
                     enquiry.getId(), enquiry.getEmailAttempts(), e.getMessage());
         } finally {
-            repository.save(enquiry); // remember what was sent and how many attempts
+            repository.save(enquiry);
         }
     }
 
-    /** The branded HTML thank-you email, built from templates/email/thank-you.html. */
     private void sendThankYou(Enquiry enquiry) throws MessagingException {
         Context ctx = new Context();
         ctx.setVariable("name", enquiry.getName());
@@ -118,17 +93,15 @@ public class EnquiryEmailService {
         }
         helper.setTo(enquiry.getEmail());
         helper.setSubject("Thanks for getting in touch with HIERROFIT");
-        helper.setText(html, true); // true = this is HTML, not plain text
+        helper.setText(html, true);
         mailSender.send(message);
     }
 
-    /** A simple plain-text alert to you with the lead's details. */
     private void sendOwnerAlert(Enquiry enquiry) throws MessagingException {
         MimeMessage message = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, "UTF-8");
         helper.setFrom(from);
         helper.setTo(owner);
-        // Reply-To = the customer, so pressing "Reply" in your inbox answers them directly.
         helper.setReplyTo(enquiry.getEmail());
         helper.setSubject("New HIERROFIT " + valueOrDash(enquiry.getRole()) + ": " + enquiry.getName());
         helper.setText("""
